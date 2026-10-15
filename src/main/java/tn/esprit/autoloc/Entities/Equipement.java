@@ -3,6 +3,8 @@ package tn.esprit.autoloc.Entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.Set;
+
 @Entity
 @Table(name = "equipement")
 @Getter
@@ -15,4 +17,6 @@ public class Equipement {
     private Long idEquipement;
 
     private String libelle;
+    @ManyToMany(mappedBy = "equipements")
+    private Set<Vehicule> vehicules;
 }

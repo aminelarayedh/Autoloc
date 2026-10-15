@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Set;
 
 @Entity
 @Table(name = "contrat")
@@ -21,4 +22,10 @@ public class Contrat {
     private BigDecimal montantTotal;
 
     private Boolean valide;
+    @OneToOne
+    @JoinColumn(name = "id_reservation", unique = true)
+    private Reservation reservation;
+
+    @OneToMany(mappedBy = "contrat")
+    private Set<Paiement> paiements;
 }

@@ -3,6 +3,7 @@ package tn.esprit.autoloc.Entities;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
+import java.util.Set;
 
 @Entity
 @Table(name = "client")
@@ -26,4 +27,6 @@ public class Client {
     private String numPermis;
 
     private LocalDate dateInscription;
+    @OneToMany(mappedBy = "client")
+    private Set<Reservation> reservations;
 }
