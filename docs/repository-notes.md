@@ -2,19 +2,19 @@
 
 ## 1. Choix d'interface pour chaque repository
 
-Package : `tn.esprit.autoloc.Repositories`
+Package : `tn.esprit.autoloc.repository`
 
-| Interface            | Étend                           | Justification                                                                                                |
-|----------------------|---------------------------------|--------------------------------------------------------------------------------------------------------------|
-| AgenceRepo           | JpaRepository<Agence, Long>     | CRUD complet, `findAll` renvoie une `List`, `saveAndFlush` disponible pour les tests de cohérence.           |
-| ClientRepo           | JpaRepository<Client, Long>     | CRUD complet, listes, pagination disponible si nécessaire.                                                   |
-| ContratRepo          | JpaRepository<Contrat, Long>    | CRUD complet, `findAll` renvoie une `List`, `saveAndFlush` disponible ; fil rouge de l'atelier.              |
-| EmployeRepo          | JpaRepository<Employe, Long>    | CRUD complet, tri et pagination disponibles pour lister les employés d'une agence.                           |
-| EquipementRepo       | JpaRepository<Equipement, Long> | CRUD complet ; la relation ManyToMany avec Vehicule n'implique pas de repository parent spécifique.          |
-| MaintenanceRepo      | JpaRepository<Maintenance, Long>| CRUD complet ; entité enfant de Vehicule, un repository dédié facilite la lecture des maintenances.          |
-| PaiementRepo         | JpaRepository<Paiement, Long>   | Créé pour la lecture des paiements ; la création/suppression passe par le Contrat (règle de composition).    |
-| ReservationRepo      | JpaRepository<Reservation, Long>| CRUD complet, nécessaire avant la création d'un Contrat (relation OneToOne Contrat → Reservation).           |
-| VehiculeRepo         | JpaRepository<Vehicule, Long>   | CRUD complet, tri par `tarifJournalier` ou `statut` utile ; `JpaRepository` offre tri + pagination intégrés. |
+| Interface               | Étend                            | Justification                                                                                                |
+|-------------------------|----------------------------------|--------------------------------------------------------------------------------------------------------------|
+| IAgenceRepository       | JpaRepository<Agence, Long>      | CRUD complet, `findAll` renvoie une `List`, `saveAndFlush` disponible pour les tests de cohérence.           |
+| IClientRepository       | JpaRepository<Client, Long>      | CRUD complet, listes, pagination disponible si nécessaire.                                                   |
+| IContratRepository      | JpaRepository<Contrat, Long>     | CRUD complet, `findAll` renvoie une `List`, `saveAndFlush` disponible ; fil rouge de l'atelier.              |
+| IEmployeRepository      | JpaRepository<Employe, Long>     | CRUD complet, tri et pagination disponibles pour lister les employés d'une agence.                           |
+| IEquipementRepository   | JpaRepository<Equipement, Long>  | CRUD complet ; la relation ManyToMany avec Vehicule n'implique pas de repository parent spécifique.          |
+| IMaintenanceRepository  | JpaRepository<Maintenance, Long> | CRUD complet ; entité enfant de Vehicule, un repository dédié facilite la lecture des maintenances.          |
+| IPaiementRepository     | JpaRepository<Paiement, Long>    | Créé pour la lecture des paiements ; la création/suppression passe par le Contrat (règle de composition).    |
+| IReservationRepository  | JpaRepository<Reservation, Long> | CRUD complet, nécessaire avant la création d'un Contrat (relation OneToOne Contrat → Reservation).           |
+| IVehiculeRepository     | JpaRepository<Vehicule, Long>    | CRUD complet, tri par `tarifJournalier` ou `statut` utile ; `JpaRepository` offre tri + pagination intégrés. |
 
 **Pourquoi JpaRepository pour toutes ?**
 `JpaRepository<T, ID>` réunit `ListCrudRepository` + `ListPagingAndSortingRepository` + méthodes JPA
@@ -42,7 +42,7 @@ renvoie directement une `List<T>` plutôt qu'un `Iterable<T>`.
   persistance : cascade et orphanRemoval ne s'appliquent **pas**. Supprimer des `Contrat` par
   cette voie laisserait des `Paiement` orphelins ou provoquerait une violation de clé étrangère.
 - **Règle appliquée dans AutoLoc** : le code métier passe par le `Contrat` pour créer ou retirer
-  un `Paiement` ; `PaiementRepo` n'est utilisé qu'en lecture.
+  un `Paiement` ; `IPaiementRepository` n'est utilisé qu'en lecture.
 
 ---
 

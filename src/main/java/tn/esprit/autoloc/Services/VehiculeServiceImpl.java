@@ -3,37 +3,38 @@ package tn.esprit.autoloc.Services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Vehicule;
-import tn.esprit.autoloc.Repositories.VehiculeRepo;
+import tn.esprit.autoloc.repository.IVehiculeRepository;
+
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehicule {
 
-    private final VehiculeRepo vehiculeRepo;
+    private final IVehiculeRepository vehiculeRepository;
 
     @Override
     public Vehicule addVehicule(Vehicule vehicule) {
-        return vehiculeRepo.save(vehicule);
+        return vehiculeRepository.save(vehicule);
     }
 
     @Override
     public void deleteVehicule(long id) {
-        vehiculeRepo.deleteById(id);
+        vehiculeRepository.deleteById(id);
     }
 
     @Override
     public List<Vehicule> retrieveVehicules() {
-        return vehiculeRepo.findAll();
+        return vehiculeRepository.findAll();
     }
 
     @Override
     public Vehicule retrieveById(long id) {
-        return vehiculeRepo.findById(id).orElse(null);
+        return vehiculeRepository.findById(id).orElse(null);
     }
 
     @Override
     public Vehicule updateVehicule(Vehicule vehicule) {
-        return vehiculeRepo.save(vehicule);
+        return vehiculeRepository.save(vehicule);
     }
 }

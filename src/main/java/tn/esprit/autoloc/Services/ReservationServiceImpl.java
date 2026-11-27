@@ -3,37 +3,38 @@ package tn.esprit.autoloc.Services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Reservation;
-import tn.esprit.autoloc.Repositories.ReservationRepo;
+import tn.esprit.autoloc.repository.IReservationRepository;
+
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class ReservationServiceImpl implements IReservation {
 
-    private final ReservationRepo reservationRepo;
+    private final IReservationRepository reservationRepository;
 
     @Override
     public Reservation addReservation(Reservation reservation) {
-        return reservationRepo.save(reservation);
+        return reservationRepository.save(reservation);
     }
 
     @Override
     public void deleteReservation(long id) {
-        reservationRepo.deleteById(id);
+        reservationRepository.deleteById(id);
     }
 
     @Override
     public List<Reservation> retrieveReservations() {
-        return reservationRepo.findAll();
+        return reservationRepository.findAll();
     }
 
     @Override
     public Reservation retrieveById(long id) {
-        return reservationRepo.findById(id).get();
+        return reservationRepository.findById(id).orElse(null);
     }
 
     @Override
     public Reservation updateReservation(Reservation reservation) {
-        return reservationRepo.save(reservation);
+        return reservationRepository.save(reservation);
     }
 }

@@ -3,37 +3,38 @@ package tn.esprit.autoloc.Services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Contrat;
-import tn.esprit.autoloc.Repositories.ContratRepo;
+import tn.esprit.autoloc.repository.IContratRepository;
+
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class ContratServiceImpl implements IContrat {
 
-    private final ContratRepo contratRepo;
+    private final IContratRepository contratRepository;
 
     @Override
     public Contrat addContrat(Contrat contrat) {
-        return contratRepo.save(contrat);
+        return contratRepository.save(contrat);
     }
 
     @Override
     public void deleteContrat(long id) {
-        contratRepo.deleteById(id);
+        contratRepository.deleteById(id);
     }
 
     @Override
     public List<Contrat> retrieveContrats() {
-        return contratRepo.findAll();
+        return contratRepository.findAll();
     }
 
     @Override
     public Contrat retrieveById(long id) {
-        return contratRepo.findById(id).get();
+        return contratRepository.findById(id).orElse(null);
     }
 
     @Override
     public Contrat updateContrat(Contrat contrat) {
-        return contratRepo.save(contrat);
+        return contratRepository.save(contrat);
     }
 }

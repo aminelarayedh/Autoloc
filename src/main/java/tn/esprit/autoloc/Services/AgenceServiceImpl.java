@@ -1,11 +1,9 @@
 package tn.esprit.autoloc.Services;
 
-
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Agence;
-import tn.esprit.autoloc.Repositories.AgenceRepo;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 
 import java.util.List;
 
@@ -13,30 +11,30 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgence {
 
-    private final AgenceRepo agenceRepo;
+    private final IAgenceRepository agenceRepository;
 
     @Override
     public Agence addAgence(Agence agence) {
-        return agenceRepo.save(agence);
+        return agenceRepository.save(agence);
     }
 
     @Override
     public void deleteAgence(long id) {
-        agenceRepo.deleteById(id);
+        agenceRepository.deleteById(id);
     }
 
     @Override
     public List<Agence> retrieveAgences() {
-        return  agenceRepo.findAll();
+        return agenceRepository.findAll();
     }
 
     @Override
     public Agence retrieveById(long id) {
-        return  agenceRepo.findById(id).get();
+        return agenceRepository.findById(id).orElse(null);
     }
 
     @Override
     public Agence updateAgence(Agence agence) {
-        return  agenceRepo.save(agence);
+        return agenceRepository.save(agence);
     }
 }
