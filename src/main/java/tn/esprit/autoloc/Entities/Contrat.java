@@ -1,10 +1,12 @@
 package tn.esprit.autoloc.Entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "contrat")
@@ -15,6 +17,7 @@ import java.util.Set;
 public class Contrat {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idContrat;
 
     private LocalDate dateSignature;
@@ -22,10 +25,12 @@ public class Contrat {
     private BigDecimal montantTotal;
 
     private Boolean valide;
+
     @OneToOne
     @JoinColumn(name = "id_reservation", unique = true)
     private Reservation reservation;
 
-    @OneToMany(mappedBy = "contrat")
-    private Set<Paiement> paiements;
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("contrat-paiements")
+    private List<Paiement> paiements = new ArrayList<>();
 }

@@ -1,8 +1,8 @@
 package tn.esprit.autoloc.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.util.Set;
 
 @Entity
@@ -25,9 +25,12 @@ public class Agence {
 
     private String adresse;
     private String telephone;
+
     @OneToMany(mappedBy = "agence")
+    @JsonIgnore
     private Set<Employe> employes;
 
     @OneToMany(mappedBy = "agence")
+    @JsonIgnore
     private Set<Vehicule> vehicules;
 }

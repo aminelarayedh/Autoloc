@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
@@ -13,14 +14,15 @@ import java.time.LocalDate;
 public class Reservation {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idReservation;
 
     private LocalDate dateDebut;
-
     private LocalDate dateFin;
 
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
+
     @ManyToOne
     @JoinColumn(name = "id_vehicule")
     private Vehicule vehicule;
@@ -30,5 +32,6 @@ public class Reservation {
     private Client client;
 
     @OneToOne(mappedBy = "reservation")
+    @JsonIgnore
     private Contrat contrat;
 }
