@@ -3,7 +3,7 @@ package tn.esprit.autoloc.RestController;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Entities.Agence;
-import tn.esprit.autoloc.Services.IAgence;
+import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
 
@@ -12,30 +12,30 @@ import java.util.List;
 @RequestMapping("/api/agence")
 public class AgenceRestController {
 
-    private final IAgence agenceService;
+    private final IAgenceService agenceService;
 
     @PostMapping("/add-agence")
     public Agence addAgence(@RequestBody Agence agence) {
-        return agenceService.addAgence(agence);
+        return agenceService.create(agence);
     }
 
     @GetMapping("/retrieve-all-agences")
     public List<Agence> getAllAgences() {
-        return agenceService.retrieveAgences();
+        return agenceService.findAll();
     }
 
     @GetMapping("/retrieve-agence/{id}")
-    public Agence getAgence(@PathVariable long id) {
-        return agenceService.retrieveById(id);
+    public Agence getAgence(@PathVariable Long id) {
+        return agenceService.findById(id);
     }
 
     @DeleteMapping("/remove-agence/{id}")
-    public void deleteAgence(@PathVariable long id) {
-        agenceService.deleteAgence(id);
+    public void deleteAgence(@PathVariable Long id) {
+        agenceService.deleteById(id);
     }
 
-    @PutMapping("/update-agence")
-    public Agence updateAgence(@RequestBody Agence agence) {
-        return agenceService.updateAgence(agence);
+    @PutMapping("/update-agence/{id}")
+    public Agence updateAgence(@PathVariable Long id, @RequestBody Agence agence) {
+        return agenceService.update(id, agence);
     }
 }
