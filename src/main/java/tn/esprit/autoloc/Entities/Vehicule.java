@@ -16,6 +16,8 @@ public class Vehicule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idVehicule;
+    private Long idagence;
+
 
     private String immatriculation;
     private String marque;

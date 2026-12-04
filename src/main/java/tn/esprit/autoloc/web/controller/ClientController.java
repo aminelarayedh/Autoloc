@@ -5,9 +5,11 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.DTO.ClientDTO;
 import tn.esprit.autoloc.Entities.Client;
 import tn.esprit.autoloc.service.IClientService;
 
@@ -70,5 +72,9 @@ public class ClientController {
     })
     public void deleteById(@Parameter(description = "Identifiant du client") @PathVariable Long id) {
         clientService.deleteById(id);
+    }
+    @PostMapping("/addClDto")
+    public ClientDTO ajouterClientDT(@Valid @RequestBody ClientDTO Dto) {
+        return clientService.ajouterClientDto(Dto);
     }
 }

@@ -6,11 +6,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -70,5 +72,15 @@ public class ReservationController {
     })
     public void deleteById(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+
+    // ── Partie V — N°14 ─────────────────────────────────────────────────────
+    @GetMapping("/after-date")
+    @Operation(summary = "Partie V — Réservations dont la date de début est postérieure à une date donnée")
+    @ApiResponse(responseCode = "200", description = "Liste des réservations correspondantes")
+    public List<Reservation> findByDateDebutAfter(
+            @Parameter(description = "Date au format YYYY-MM-DD") @RequestParam
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateDebutAfter(date);
     }
 }

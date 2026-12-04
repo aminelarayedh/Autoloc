@@ -1,13 +1,15 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Employe;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IEmployeRepository;
 
 import java.util.List;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeServiceImpl implements IEmployeService {
@@ -55,5 +57,10 @@ public class EmployeServiceImpl implements IEmployeService {
             throw new ResourceNotFoundException("Employe", id);
         }
         employeRepository.deleteById(id);
+    }
+
+    @Scheduled(fixedRate = 5000)
+    public void fixedRateMethod() {
+        log.info("Method with fixed Rate");
     }
 }

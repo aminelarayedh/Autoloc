@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+import tn.esprit.autoloc.Entities.StatutVehicule;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -56,4 +57,44 @@ public class VehiculeServiceImpl implements IVehiculeService {
         }
         vehiculeRepository.deleteById(id);
     }
+
+    // Partie I
+    @Override
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Partie II
+    @Override
+    public List<Vehicule> findByMarqueContaining(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    // Partie III
+    @Override
+    public List<Vehicule> findByTarifGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Partie IV
+    @Override
+    public List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    // Partie VI
+    @Override
+    public List<Vehicule> findDisponiblesOrderByTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(long idAgence) {
+        return  vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
+
 }

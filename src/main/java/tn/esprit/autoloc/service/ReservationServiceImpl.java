@@ -6,6 +6,7 @@ import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -56,5 +57,11 @@ public class ReservationServiceImpl implements IReservationService {
             throw new ResourceNotFoundException("Reservation", id);
         }
         reservationRepository.deleteById(id);
+    }
+
+    // Partie V — N°14
+    @Override
+    public List<Reservation> findByDateDebutAfter(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
     }
 }

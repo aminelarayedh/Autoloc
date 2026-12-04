@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.DTO.ClientDTO;
 import tn.esprit.autoloc.Entities.Client;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IClientRepository;
@@ -10,9 +11,10 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class ClientServiceImpl implements IClientService {
+public class ClientServiceImpl implements IClientService{
 
     private final IClientRepository clientRepository;
+    private final IClientMapper iClientMapper;
 
     @Override
     public Client create(Client client) {
@@ -63,5 +65,19 @@ public class ClientServiceImpl implements IClientService {
             throw new ResourceNotFoundException("Client", id);
         }
         clientRepository.deleteById(id);
+    }
+
+    @Override
+    public ClientDTO recuperClientDto(Long id) {
+        Client client=clientRepository.findById(id).orElseThrow();
+
+        return iClientMapper.convertToDto(client);
+    }
+
+    @Override
+    public ClientDTO ajouterClientDto(ClientDTO clientDTO) {
+        Client savedClient =iClientMapper.convertToEntity(clientDTO);
+        ClientDTO clientDto =iClientMapper.convertToDto(savedClient);
+        return null;
     }
 }

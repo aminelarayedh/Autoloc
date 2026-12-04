@@ -71,4 +71,13 @@ public class AgenceController {
     public void deleteById(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
         agenceService.deleteById(id);
     }
+
+    // ── Partie I — N°4 ──────────────────────────────────────────────────────
+    @GetMapping("/by-ville")
+    @Operation(summary = "Partie I — Rechercher les agences par ville")
+    @ApiResponse(responseCode = "200", description = "Liste des agences dans cette ville")
+    public List<Agence> findByVille(
+            @Parameter(description = "Nom exact de la ville") @RequestParam String ville) {
+        return agenceService.findByVille(ville);
+    }
 }
